@@ -1,6 +1,9 @@
 
 import sqlite3
 import json
+import os
+import psycopg2
+from psycopg2.extras import RealDictCursor
 
 from datetime import date
 
@@ -26,6 +29,34 @@ app = Flask(__name__)
 app.secret_key = "change-this-to-a-random-secret-before-deployment"
 
 DATABASE = "studymatch.db"
+DATABASE_URL = os.environ.get("DATABASE_URL")
+
+
+class PostgresConnection:
+    """Small compatibility wrapper so the existing routes can keep using execute()."""
+
+    def __init__(self, database_url):
+        self.connection = psycopg2.connect(
+            database_url,
+            sslmode="require",
+            cursor_factory=RealDictCursor
+        )
+
+    def execute(self, sql, parameters=()):
+        sql = sql.replace("?", "%s")
+        sql = sql.replace(
+            "INTEGER PRIMARY KEY AUTOINCREMENT",
+            "SERIAL PRIMARY KEY"
+        )
+        cursor = self.connection.cursor()
+        cursor.execute(sql, parameters)
+        return cursor
+
+    def commit(self):
+        self.connection.commit()
+
+    def close(self):
+        self.connection.close()
 
 
 # ==========================================
@@ -33,10 +64,12 @@ DATABASE = "studymatch.db"
 # ==========================================
 
 def get_db():
+    if DATABASE_URL:
+        return PostgresConnection(DATABASE_URL)
 
+    # Keep SQLite available for local development.
     connection = sqlite3.connect(DATABASE)
     connection.row_factory = sqlite3.Row
-
     return connection
 
 
@@ -225,7 +258,7 @@ def register():
 
                 return redirect(url_for("login"))
 
-            except sqlite3.IntegrityError:
+            except (sqlite3.IntegrityError, psycopg2.IntegrityError):
 
                 error = "An account with this email already exists."
 
@@ -1162,6 +1195,18 @@ def student_profile(student_id):
 # ==========================================
 # RUN APPLICATION
 # ==========================================
+
+_database_initialized = False
+
+
+@app.before_request
+def ensure_database_initialized():
+    global _database_initialized
+
+    if not _database_initialized:
+        init_db()
+        _database_initialized = True
+
 
 if __name__ == "__main__":
 
