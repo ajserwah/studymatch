@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMatch | Create Account</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f8f4ec;
+    color: #292d35;
+    font-family: "DM Sans", sans-serif;
+    padding: 25px;
+}
+
+.register-container {
+    width: 100%;
+    max-width: 480px;
+    background: #fffdf8;
+    border: 1px solid #e9e3d8;
+    border-radius: 25px;
+    padding: 38px;
+    box-shadow: 0 18px 45px rgba(56,54,48,.07);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #292d35;
+    font: 700 24px "Playfair Display", serif;
+    margin-bottom: 35px;
+}
+
+.logo-icon {
+    background: #7586c8;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 12px;
+}
+
+h1 {
+    font: 600 32px "Playfair Display", serif;
+    margin: 0 0 10px;
+}
+
+.subtitle {
+    color: #777b80;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: .4px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e9e3d8;
+    border-radius: 11px;
+    font: 13px "DM Sans", sans-serif;
+    margin-bottom: 19px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #557765;
+}
+
+button {
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    background: #557765;
+    color: white;
+    padding: 15px;
+    font: 700 13px "DM Sans", sans-serif;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #405f4d;
+}
+
+.message {
+    background: #f8e8e5;
+    color: #985e5e;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.login-link {
+    text-align: center;
+    font-size: 12px;
+    color: #777b80;
+    margin-top: 23px;
+}
+
+.login-link a {
+    color: #557765;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.note {
+    text-align: center;
+    font-size: 10px;
+    color: #999;
+    margin-top: 20px;
+}
+
+@media(max-width:500px) {
+    .register-container {
+        padding: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <a href="/" class="logo">
+        <span class="logo-icon">S.</span>
+        StudyMatch
+    </a>
+
+    <h1>Create your account.</h1>
+
+    <p class="subtitle">
+        Join the Ashesi study community and find people
+        who can help you grow academically.
+    </p>
+
+    {% if error %}
+    <div class="message">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <label for="name">FULL NAME</label>
+        <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your full name"
+            value="{{ request.form.get('name', '') }}"
+            required
+        >
+
+        <label for="email">ASHESI EMAIL ADDRESS</label>
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@ashesi.edu.gh"
+            value="{{ request.form.get('email', '') }}"
+            required
+        >
+
+        <label for="password">PASSWORD</label>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            minlength="8"
+            required
+        >
+
+        <label for="confirm_password">CONFIRM PASSWORD</label>
+        <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Enter your password again"
+            minlength="8"
+            required
+        >
+
+        <button type="submit">
+            Create Account →
+        </button>
+
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Log in</a>
+    </div>
+
+    <p class="note">
+        Registration is currently restricted to Ashesi email addresses.
+    </p>
+
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,367 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyMatch | Student Profile</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f4ec;
+    --paper: #fffdf8;
+    --ink: #292d35;
+    --muted: #777b80;
+    --sage: #557765;
+    --line: #e9e3d8;
+    --rose: #e8b9b7;
+    --lilac: #c9c0df;
+    --honey: #e9c66e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 35px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    font: 700 25px "Playfair Display", serif;
+}
+
+.logo-icon {
+    background: #7586c8;
+    color: white;
+    padding: 10px;
+    border-radius: 13px;
+}
+
+.back {
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.profile-header {
+    background: linear-gradient(115deg, #e8efea, #f0e9f2);
+    border-radius: 26px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    border-radius: 25px;
+    background: var(--rose);
+    color: #704e50;
+    font: 700 38px "Playfair Display", serif;
+}
+
+.profile-info {
+    flex: 1;
+}
+
+.profile-info h1 {
+    font: 600 34px "Playfair Display", serif;
+    margin: 0 0 8px;
+}
+
+.profile-info p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+}
+
+.match-score {
+    background: white;
+    border-radius: 18px;
+    padding: 17px 22px;
+    text-align: center;
+}
+
+.match-score strong {
+    display: block;
+    font: 700 29px "Playfair Display", serif;
+    color: var(--sage);
+}
+
+.match-score span {
+    font-size: 10px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+.section-title {
+    font: 600 25px "Playfair Display", serif;
+    margin: 35px 0 17px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 18px;
+}
+
+.info-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.info-card h3 {
+    font: 600 19px "Playfair Display", serif;
+    margin: 0 0 17px;
+}
+
+.info-card p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.label {
+    color: #92918b;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    background: #f2eee6;
+    border-radius: 30px;
+    padding: 9px 12px;
+    font-size: 11px;
+    color: #666;
+}
+
+.compatibility {
+    background: #f0e9f2;
+    border-radius: 22px;
+    padding: 27px;
+    margin-top: 25px;
+}
+
+.compatibility h2 {
+    font: 600 23px "Playfair Display", serif;
+    margin: 0 0 12px;
+}
+
+.compatibility p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    color: #a09d94;
+    font-size: 11px;
+    margin-top: 40px;
+}
+
+@media(max-width:650px) {
+    .container {
+        padding: 20px;
+    }
+
+    .profile-header {
+        flex-wrap: wrap;
+        padding: 25px;
+    }
+
+    .profile-info h1 {
+        font-size: 27px;
+    }
+
+    .match-score {
+        width: 100%;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <a href="/dashboard" class="logo">
+        <span class="logo-icon">S.</span>
+        StudyMatch
+    </a>
+
+    <a href="/find-match" class="back">
+        ← Back to matches
+    </a>
+</header>
+
+
+<section class="profile-header">
+
+    <div class="avatar">
+        {{ candidate.name[0] }}
+    </div>
+
+    <div class="profile-info">
+        <h1>{{ candidate.name }}</h1>
+
+        <p>
+            Ashesi University student ·
+            {{ candidate.courses|join(' · ') }}
+        </p>
+    </div>
+
+    <div class="match-score">
+        <strong>{{ score }}%</strong>
+        <span>COMPATIBILITY</span>
+    </div>
+
+</section>
+
+
+<h2 class="section-title">Academic profile</h2>
+
+<div class="info-grid">
+
+    <div class="info-card">
+        <h3>📚 Courses</h3>
+
+        <div class="tags">
+            {% for course in candidate.courses %}
+                <span>{{ course }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <div class="info-card">
+        <h3>⭐ Academic strengths</h3>
+
+        <div class="tags">
+            {% for strength in candidate.strengths %}
+                <span>{{ strength }}</span>
+            {% else %}
+                <span>Not specified</span>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <div class="info-card">
+        <h3>🌱 Learning needs</h3>
+
+        <div class="tags">
+            {% for need in candidate.needs_help %}
+                <span>{{ need }}</span>
+            {% else %}
+                <span>Not specified</span>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <div class="info-card">
+        <h3>📅 Availability</h3>
+
+        <div class="tags">
+            {% for time in candidate.availability %}
+                <span>{{ time }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+
+    <div class="info-card">
+        <h3>👥 Study preference</h3>
+
+        <p>{{ candidate.study_preference }}</p>
+    </div>
+
+
+    <div class="info-card">
+        <h3>🎓 StudyMatch connection</h3>
+
+        <p>
+            You and {{ candidate.name }} have been compared
+            based on your courses, complementary learning
+            needs, availability and study preferences.
+        </p>
+    </div>
+
+</div>
+
+
+<section class="compatibility">
+
+    <h2>Your study compatibility</h2>
+
+    <p>
+        Your compatibility score with {{ candidate.name }}
+        is <strong>{{ score }}%</strong>.
+
+        This score is based on the StudyMatch recommendation
+        algorithm. It is intended to help you discover
+        potential study partners, not guarantee a perfect match.
+    </p>
+
+</section>
+
+
+<footer>
+    <span>StudyMatch © 2026</span>
+    <span>Better together. Smarter together. ✳</span>
+</footer>
+
+</div>
+
+</body>
+</html>

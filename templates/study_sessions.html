@@ -1,0 +1,399 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Sessions | StudyMatch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #33313b;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #506e62;
+        }
+
+        .back {
+            color: #506e62;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .heading {
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #81998d;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85818a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: white;
+            border: 1px solid #eee8df;
+            border-radius: 17px;
+            padding: 30px;
+        }
+
+        .form-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            font-size: 12px;
+            color: #85818a;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 9px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #e8e2da;
+            border-radius: 9px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            color: #33313b;
+            outline: none;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #81998d;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 95px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .submit-button {
+            width: 100%;
+            border: none;
+            background: #506e62;
+            color: white;
+            padding: 15px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .submit-button:hover {
+            background: #3e5b50;
+        }
+
+        .message {
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            font-size: 12px;
+        }
+
+        .error {
+            background: #f9eeee;
+            color: #a34f4f;
+        }
+
+        .success {
+            background: #edf5ef;
+            color: #426b53;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #92909a;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 600px) {
+            .form-card {
+                padding: 22px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div class="logo">StudyMatch.</div>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Dashboard
+        </a>
+    </div>
+
+    <div class="heading">
+
+        <div class="eyebrow">LEARN TOGETHER</div>
+
+        <h1>Plan a study session.</h1>
+
+        <p class="subtitle">
+            Set up a study session with one of your connected study partners.
+            Choose a time and make a plan to learn together.
+        </p>
+
+    </div>
+
+
+    <div class="form-card">
+
+        <h2>Create your session</h2>
+
+        <p class="form-description">
+            Complete the details below to invite your study partner.
+        </p>
+
+        {% if error %}
+            <div class="message error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if success %}
+            <div class="message success">
+                {{ success }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('create_session') }}">
+
+            <div class="form-group">
+
+                <label for="partner_id">
+                    Choose a study partner
+                </label>
+
+                <select name="partner_id" id="partner_id" required>
+
+                    <option value="">Select a connected student</option>
+
+                    {% for partner in partners %}
+
+                        <option value="{{ partner.id }}">
+                            {{ partner.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                {% if not partners %}
+                    <p class="hint">
+                        You don't have any accepted connections yet.
+                        Connect with another student before creating a session.
+                    </p>
+                {% endif %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="course">
+                    Course
+                </label>
+
+                <select name="course" id="course" required>
+
+                    <option value="">Select a course</option>
+
+                    {% for course in student.courses %}
+
+                        <option value="{{ course }}">
+                            {{ course }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="session_date">
+                        Session date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="session_date"
+                        id="session_date"
+                        min="{{ today }}"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="session_time">
+                        Session time
+                    </label>
+
+                   <input
+    type="text"
+    name="session_time"
+    id="session_time"
+    placeholder="e.g. 14:30"
+    pattern="([01][0-9]|2[0-3]):[0-5][0-9]"
+    title="Enter time in 24-hour format, e.g. 14:30"
+    required
+>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="location">
+                    Meeting location
+                </label>
+
+                <input
+                    type="text"
+                    name="location"
+                    id="location"
+                    placeholder="e.g. Ashesi Library, Study Room 2"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="meeting_link">
+                    Online meeting link (optional)
+                </label>
+
+                <input
+                    type="url"
+                    name="meeting_link"
+                    id="meeting_link"
+                    placeholder="https://meet.google.com/..."
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="notes">
+                    Session notes (optional)
+                </label>
+
+                <textarea
+                    name="notes"
+                    id="notes"
+                    placeholder="What would you like to study or achieve during this session?"
+                ></textarea>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="submit-button"
+                {% if not partners %}disabled{% endif %}
+            >
+                Send Study Session Invitation →
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

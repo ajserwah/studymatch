@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection Requests | StudyMatch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #33313b;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #506e62;
+            font-weight: 700;
+        }
+
+        .back {
+            color: #506e62;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85818a;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .section {
+            background: white;
+            border: 1px solid #eee8df;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .request {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 18px 0;
+            border-bottom: 1px solid #eee8df;
+        }
+
+        .request:last-child {
+            border-bottom: none;
+        }
+
+        .student-name {
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .student-label {
+            font-size: 12px;
+            color: #85818a;
+            margin-top: 5px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        button {
+            border: none;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .accept {
+            background: #506e62;
+            color: white;
+        }
+
+        .decline {
+            background: #f5eeee;
+            color: #9a5555;
+        }
+
+        .empty {
+            color: #99939b;
+            font-size: 13px;
+            padding: 10px 0;
+        }
+
+        @media(max-width: 600px) {
+            .request {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions {
+                width: 100%;
+            }
+
+            button {
+                flex: 1;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div class="logo">StudyMatch.</div>
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Dashboard
+        </a>
+    </div>
+
+    <h1>Connection requests.</h1>
+
+    <p class="subtitle">
+        Manage your study partner requests and see who wants to connect with you.
+    </p>
+
+    <!-- Incoming requests -->
+    <div class="section">
+
+        <h2>Incoming requests</h2>
+
+        {% if incoming %}
+
+            {% for request in incoming %}
+
+                <div class="request">
+
+                    <div>
+                        <div class="student-name">
+                            {{ request.name }}
+                        </div>
+
+                        <div class="student-label">
+                            Wants to connect with you
+                        </div>
+                    </div>
+
+                    <div class="actions">
+
+                        <form method="POST"
+                              action="{{ url_for('manage_request', request_id=request.id, action='accept') }}">
+
+                            <button class="accept" type="submit">
+                                Accept
+                            </button>
+
+                        </form>
+
+                        <form method="POST"
+                              action="{{ url_for('manage_request', request_id=request.id, action='decline') }}">
+
+                            <button class="decline" type="submit">
+                                Decline
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">
+                You don't have any incoming requests yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Outgoing requests -->
+    <div class="section">
+
+        <h2>Sent requests</h2>
+
+        {% if outgoing %}
+
+            {% for request in outgoing %}
+
+                <div class="request">
+
+                    <div>
+                        <div class="student-name">
+                            {{ request.name }}
+                        </div>
+
+                        <div class="student-label">
+                            Waiting for their response
+                        </div>
+                    </div>
+
+                    <span class="student-label">
+                        Pending
+                    </span>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty">
+                You haven't sent any connection requests yet.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+studymatch.db
+studymatch_backup.db
+.env
+.env.*
+.DS_Store
+instance/
+data/students.json

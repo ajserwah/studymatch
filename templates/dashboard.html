@@ -1,0 +1,1265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f4ec">
+<title>StudyMatch | Student Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #f8f4ec;
+    --paper: #fffdf8;
+    --ink: #292d35;
+    --muted: #777b80;
+    --sage: #9eb8a7;
+    --sage-dark: #557765;
+    --rose: #e8b9b7;
+    --honey: #e9c66e;
+    --lilac: #c9c0df;
+    --blue: #7586c8;
+    --line: #e9e3d8;
+    --shadow: 0 18px 45px rgba(56,54,48,.07);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 28px;
+}
+
+body.dashboard-body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+}
+
+.dashboard-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 258px minmax(0,1fr);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    background: var(--paper);
+    border-right: 1px solid var(--line);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    z-index: 20;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ink);
+    text-decoration: none;
+    font: 700 23px "Playfair Display", serif;
+    padding: 2px 10px 38px;
+}
+
+.logo-icon {
+    display: grid;
+    place-items: center;
+    width: 39px;
+    height: 39px;
+    border-radius: 14px;
+    background: var(--blue);
+    color: white;
+    font: 800 17px "DM Sans", sans-serif;
+}
+
+.sidebar-label,
+.section-label,
+.dashboard-date {
+    color: #92918b;
+    font-size: 10px;
+    letter-spacing: 1.7px;
+    font-weight: 800;
+}
+
+.sidebar-label {
+    padding: 0 12px;
+    margin: 0 0 12px;
+}
+
+.sidebar-nav {
+    display: grid;
+    gap: 7px;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    border-radius: 14px;
+    color: #686d70;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.side-link span {
+    width: 22px;
+    text-align: center;
+    font-size: 17px;
+    color: #8d9d92;
+}
+
+.side-link:hover,
+.side-link.active {
+    background: #edf3ed;
+    color: #456b56;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.sidebar-tip {
+    background: #f4eee3;
+    border-radius: 18px;
+    padding: 18px;
+    margin: 20px 3px 18px;
+}
+
+.sidebar-tip span {
+    color: #9b7950;
+    font-size: 9px;
+    letter-spacing: 1.3px;
+    font-weight: 800;
+}
+
+.sidebar-tip p {
+    margin: 9px 0 0;
+    font: 16px/1.45 "Playfair Display", serif;
+}
+
+/* MAIN DASHBOARD */
+
+.dashboard-main {
+    min-width: 0;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 34px clamp(22px,4vw,62px) 24px;
+}
+
+.dashboard-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 27px;
+}
+
+.dashboard-date {
+    margin: 0 0 5px;
+}
+
+.dashboard-topbar h2 {
+    margin: 0;
+    font: 600 25px "Playfair Display", serif;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.notification-icon,
+.user-avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+
+.notification-icon {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: #65796d;
+    font-size: 19px;
+}
+
+.user-avatar {
+    background: var(--rose);
+    color: #593f43;
+    font-weight: 800;
+}
+
+.mobile-menu {
+    display: none;
+    border: 0;
+    background: var(--paper);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 19px;
+}
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    min-height: 285px;
+    border-radius: 30px;
+    padding: clamp(28px,4vw,48px);
+    background: linear-gradient(
+        112deg,
+        #e8efea 0%,
+        #e8efea 58%,
+        #dce7df 100%
+    );
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.welcome-banner:after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(85,119,101,.18);
+    border-radius: 50%;
+    right: 7%;
+    top: -125px;
+}
+
+.welcome-text {
+    max-width: 590px;
+    position: relative;
+    z-index: 1;
+}
+
+.welcome-label {
+    display: inline-flex;
+    gap: 7px;
+    padding: 8px 12px;
+    border-radius: 99px;
+    background: rgba(255,255,255,.66);
+    color: #577663;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+}
+
+.welcome-text h1 {
+    font: 600 clamp(34px,4.2vw,52px)/1.12 "Playfair Display", serif;
+    margin: 18px 0 12px;
+    letter-spacing: -.8px;
+}
+
+.welcome-text h1 span {
+    color: #648675;
+    font-style: italic;
+}
+
+.welcome-text p {
+    max-width: 440px;
+    color: #66736b;
+    line-height: 1.7;
+    font-size: 13px;
+    margin: 0 0 23px;
+}
+
+.welcome-button,
+.profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    border: 0;
+    border-radius: 99px;
+    padding: 13px 20px;
+    background: var(--sage-dark);
+    color: white;
+    font: 700 12px "DM Sans", sans-serif;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.welcome-button:hover,
+.profile-button:hover {
+    background: #405f4d;
+    transform: translateY(-2px);
+}
+
+.welcome-art {
+    width: 230px;
+    height: 205px;
+    flex: 0 0 230px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    z-index: 1;
+}
+
+.art-circle {
+    width: 176px;
+    height: 176px;
+    border-radius: 50%;
+    background: #d2bfe0;
+    display: grid;
+    place-items: center;
+    position: relative;
+    transform: rotate(-7deg);
+}
+
+.art-book {
+    background: #f1d17c;
+    color: #39414b;
+    padding: 21px 23px;
+    border-radius: 7px 13px 13px 7px;
+    font: 800 15px/1.35 "DM Sans", sans-serif;
+    text-align: center;
+    box-shadow: 7px 7px 0 var(--blue);
+    transform: rotate(7deg);
+}
+
+.art-circle span {
+    position: absolute;
+    top: 16px;
+    right: 22px;
+    color: #fff;
+    font-size: 29px;
+}
+
+.art-pencil {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    font-size: 32px;
+    color: #b66e65;
+    transform: rotate(-28deg);
+}
+
+.art-star {
+    position: absolute;
+    right: 3px;
+    bottom: 27px;
+    color: #fff;
+    font-size: 22px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+    margin: 22px 0 48px;
+}
+
+.stat-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 21px 22px;
+}
+
+.stat-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    font-size: 17px;
+    margin-bottom: 13px;
+}
+
+.stat-pink {
+    background: #f7e4e1;
+    color: #a76f70;
+}
+
+.stat-yellow {
+    background: #f8efd3;
+    color: #987a32;
+}
+
+.stat-purple {
+    background: #ece7f5;
+    color: #75669b;
+}
+
+.stat-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.stat-card h2 {
+    margin: 5px 0 3px;
+    font: 600 30px "Playfair Display", serif;
+}
+
+.stat-caption {
+    color: #9a9a94;
+    font-size: 10px;
+}
+
+/* MATCHES */
+
+.dashboard-section {
+    margin-bottom: 46px;
+}
+
+.section-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.section-label {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.section-top h2,
+.dashboard-panel h2,
+.profile-panel h2 {
+    font: 600 clamp(22px,2.3vw,29px) "Playfair Display", serif;
+    margin: 0;
+}
+
+.section-top p {
+    margin: 7px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.text-link {
+    color: #668674;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+.match-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 21px;
+    transition: .2s;
+}
+
+.match-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
+.match-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 17px;
+}
+
+.match-avatar {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    font: 700 18px "Playfair Display", serif;
+}
+
+.avatar-one {
+    background: #f3dfdc;
+    color: #8c5d5d;
+}
+
+.avatar-two {
+    background: #e7e2f1;
+    color: #71628e;
+}
+
+.avatar-three {
+    background: #f5ebce;
+    color: #947936;
+}
+
+.match-percentage {
+    background: #edf3ed;
+    color: var(--sage-dark);
+    border-radius: 99px;
+    padding: 7px 10px;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.match-card h3 {
+    font: 600 21px "Playfair Display", serif;
+    margin: 0 0 5px;
+}
+
+.match-course {
+    color: #8a8c88;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .4px;
+    margin: 0 0 13px;
+}
+
+.match-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+.match-tags span {
+    background: #f2eee6;
+    color: #73736d;
+    border-radius: 99px;
+    padding: 6px 9px;
+    font-size: 9px;
+    font-weight: 600;
+}
+
+.match-description {
+    color: #777b80;
+    font-size: 11px;
+    line-height: 1.65;
+    min-height: 38px;
+    margin: 0 0 17px;
+}
+
+.match-button {
+    display: block;
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid #d9e4dc;
+    background: transparent;
+    color: var(--sage-dark);
+    border-radius: 99px;
+    font: 700 10px "DM Sans", sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: .2s;
+}
+
+.match-button:hover {
+    background: var(--sage-dark);
+    color: white;
+}
+
+/* GROUPS AND SESSIONS */
+
+.lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.dashboard-panel {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 23px;
+    min-width: 0;
+}
+
+.dashboard-panel .section-top {
+    margin-bottom: 13px;
+}
+
+.dashboard-panel h2 {
+    font-size: 23px;
+}
+
+.group-item,
+.session-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-top: 1px solid #f0ece4;
+}
+
+.group-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    font-size: 11px;
+    font-weight: 800;
+    flex: 0 0 auto;
+}
+
+.group-teal {
+    background: #e4eee7;
+    color: var(--sage-dark);
+}
+
+.group-pink {
+    background: #f6e5e1;
+    color: #a66d6d;
+}
+
+.group-item h4,
+.session-item h4 {
+    margin: 0 0 4px;
+    font-size: 12px;
+}
+
+.group-item p,
+.session-item p {
+    margin: 0;
+    color: #8a8c88;
+    font-size: 10px;
+}
+
+.group-arrow {
+    margin-left: auto;
+    color: #8a9e8e;
+    font-size: 18px;
+}
+
+.session-date {
+    width: 44px;
+    height: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 13px;
+    background: #e8eee8;
+    color: var(--sage-dark);
+    flex: 0 0 auto;
+}
+
+.session-date strong {
+    font: 700 18px "Playfair Display", serif;
+    line-height: 1;
+}
+
+.session-date span {
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.date-yellow {
+    background: #f7efd9;
+    color: #987a32;
+}
+
+/* PROFILE */
+
+.profile-panel {
+    background: #f0e9f2;
+    border-radius: 24px;
+    padding: 27px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin: 24px 0 32px;
+}
+
+.profile-panel h2 {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.profile-panel p {
+    max-width: 570px;
+    margin: 0;
+    color: #77717d;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.profile-button {
+    background: #83749e;
+    white-space: nowrap;
+}
+
+.profile-button:hover {
+    background: #6d5e87;
+}
+
+.dashboard-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #a09d94;
+    font-size: 10px;
+    padding: 0 3px 10px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1100px) {
+    .dashboard-layout {
+        grid-template-columns: 225px minmax(0,1fr);
+    }
+
+    .matches-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .match-card:last-child {
+        grid-column: 1/-1;
+    }
+}
+
+@media(max-width:800px) {
+    .dashboard-layout {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 260px;
+        transform: translateX(-105%);
+        transition: transform .25s;
+        box-shadow: var(--shadow);
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .mobile-menu {
+        display: inline-grid;
+        place-items: center;
+    }
+
+    .dashboard-main {
+        padding: 22px 18px;
+    }
+
+    .dashboard-topbar {
+        justify-content: flex-start;
+    }
+
+    .dashboard-topbar > div:first-of-type {
+        flex: 1;
+    }
+
+    .welcome-art {
+        transform: scale(.82);
+        margin-right: -20px;
+    }
+
+    .lower-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:580px) {
+    .dashboard-main {
+        padding: 17px 13px;
+    }
+
+    .dashboard-topbar h2 {
+        font-size: 21px;
+    }
+
+    .welcome-banner {
+        padding: 25px 22px;
+        min-height: auto;
+    }
+
+    .welcome-art {
+        display: none;
+    }
+
+    .welcome-text h1 {
+        font-size: 36px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 38px;
+    }
+
+    .stat-card {
+        display: grid;
+        grid-template-columns: 43px 1fr auto;
+        align-items: center;
+        column-gap: 12px;
+        padding: 14px;
+    }
+
+    .stat-icon {
+        grid-row: span 2;
+        margin: 0;
+    }
+
+    .stat-card p {
+        align-self: end;
+    }
+
+    .stat-card h2 {
+        grid-column: 3;
+        grid-row: 1/span 2;
+        margin: 0;
+    }
+
+    .stat-caption {
+        grid-column: 2;
+    }
+
+    .matches-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .match-card:last-child {
+        grid-column: auto;
+    }
+
+    .section-top {
+        align-items: start;
+    }
+
+    .section-top h2 {
+        font-size: 23px;
+    }
+
+    .profile-panel {
+        display: block;
+        padding: 23px;
+    }
+
+    .profile-button {
+        margin-top: 17px;
+    }
+
+    .dashboard-footer {
+        flex-direction: column;
+    }
+}
+</style>
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="{{ url_for('dashboard') }}" class="logo">
+            <span class="logo-icon">S.</span>
+            StudyMatch
+        </a>
+
+        <p class="sidebar-label">YOUR SPACE</p>
+
+        <nav class="sidebar-nav" aria-label="Dashboard navigation">
+
+            <a href="{{ url_for('dashboard') }}" class="side-link active">
+                <span>⌂</span> Overview
+            </a>
+
+            <a href="{{ url_for('find_match') }}" class="side-link">
+                <span>✳</span> Find a match
+            </a>
+
+            <a href="#groups" class="side-link">
+                <span>◈</span> Study groups
+            </a>
+
+            <a href="{{ url_for('my_sessions') }}" class="side-link">
+                <span>▦</span> My Study Sessions
+            </a>
+
+            <a href="{{ url_for('connection_requests') }}" class="side-link">
+                <span>♡</span> Connection Requests
+            </a>
+
+            <a href="{{ url_for('connections') }}" class="side-link">
+                <span>♧</span> My Connections
+            </a>
+
+            <a href="{{ url_for('edit_profile') }}" class="side-link">
+                <span>○</span> My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-tip">
+                <span>✦ A LITTLE REMINDER</span>
+                <p>You don't have to figure everything out alone.</p>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="side-link">
+                <span>↗</span> Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-topbar">
+
+            <button class="mobile-menu"
+                    type="button"
+                    aria-label="Open navigation"
+                    aria-expanded="false"
+                    onclick="toggleSidebar()">
+                ☰
+            </button>
+
+            <div>
+                <p class="dashboard-date">YOUR ACADEMIC SPACE</p>
+                <h2>{{ student.name }}'s Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+                <div class="notification-icon">♧</div>
+                <div class="user-avatar">
+                    {{ student.name[0] if student and student.name else "S" }}
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME BANNER -->
+
+        <section class="welcome-banner">
+
+            <div class="welcome-text">
+
+                <span class="welcome-label">
+                    ✦ YOUR STUDY ERA STARTS HERE
+                </span>
+
+                <h1>
+                    Hello, {{ student.name }}!<br>
+                    <span>Ready to make progress?</span>
+                </h1>
+
+                <p>
+                    Your next great study connection could be
+                    closer than you think. Let's find your people
+                    and make learning a little easier, together.
+                </p>
+
+                <a href="{{ url_for('find_match') }}" class="welcome-button">
+                    Find my study match ↗
+                </a>
+
+            </div>
+
+            <div class="welcome-art">
+                <div class="art-circle">
+                    <span>✳</span>
+                    <div class="art-book">STUDY<br>TOGETHER</div>
+                    <div class="art-pencil">✎</div>
+                    <div class="art-star">✦</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <span class="stat-icon stat-pink">✳</span>
+                <p>Potential matches</p>
+                <h2>{{ recommendations|length }}</h2>
+                <span class="stat-caption">Based on your profile</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-yellow">◈</span>
+                <p>Your courses</p>
+                <h2>{{ student.courses|length }}</h2>
+                <span class="stat-caption">Courses in your profile</span>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon stat-purple">▦</span>
+                <p>Learning needs</p>
+                <h2>{{ student.needs_help|length }}</h2>
+                <span class="stat-caption">Topics you want to improve</span>
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDED MATCHES -->
+
+        <section class="dashboard-section" id="matches">
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">01 — YOUR PEOPLE</span>
+                    <h2>Meet your study matches.</h2>
+                    <p>Students you could learn something great with.</p>
+                </div>
+
+                <a href="{{ url_for('find_match') }}" class="text-link">
+                    View all ↗
+                </a>
+
+            </div>
+
+
+            <div class="matches-grid">
+
+                {% for match in recommendations %}
+
+                <article class="match-card">
+
+                    <div class="match-card-top">
+
+                        <div class="match-avatar avatar-one">
+                            {{ match.name[0] }}
+                        </div>
+
+                        <span class="match-percentage">
+                            {{ match.score }}% match
+                        </span>
+
+                    </div>
+
+                    <h3>{{ match.name }}</h3>
+
+                    <p class="match-course">
+                        {{ match.courses|join(' · ') }}
+                    </p>
+
+                    <div class="match-tags">
+                        {% for strength in match.strengths %}
+                            <span>{{ strength }}</span>
+                        {% endfor %}
+                    </div>
+
+                    <p class="match-description">
+                        Can help with: {{ match.needs_help|join(', ') }}.
+                        Available: {{ match.availability|join(', ') }}.
+                    </p>
+
+                    <a
+                        class="match-button"
+                        href="{{ url_for('student_profile', student_id=match.id) }}"
+                    >
+                        View profile ↗
+                    </a>
+
+                </article>
+
+                {% else %}
+
+                <p>
+                    No study matches are available yet.
+                    Add more student profiles to get recommendations.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- GROUPS AND STUDY SESSIONS -->
+
+        <section class="lower-grid">
+
+            <div class="dashboard-panel" id="groups">
+
+                <div class="section-top">
+                    <div>
+                        <span class="section-label">02 — COMMUNITY</span>
+                        <h2>Study groups</h2>
+                    </div>
+                </div>
+
+                <div class="group-item">
+
+                    <div class="group-icon group-teal">✦</div>
+
+                    <div>
+                        <h4>Study groups are coming soon</h4>
+                        <p>Group creation will be added in a future update.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="dashboard-panel" id="sessions">
+
+                <div class="section-top">
+                    <div>
+                        <span class="section-label">03 — STAY ON TRACK</span>
+                        <h2>Study planner</h2>
+                    </div>
+                </div>
+
+                <div class="session-item">
+
+                    <div class="session-date">
+                        <strong>✦</strong>
+                        <span>PLAN</span>
+                    </div>
+
+                    <div>
+                        <h4>Organise your next study session</h4>
+                        <p>Plan a session with one of your connections.</p>
+                    </div>
+
+                </div>
+
+                <a href="{{ url_for('create_session') }}" class="text-link">
+                    Create a study session ↗
+                </a>
+
+                <br><br>
+
+                <a href="{{ url_for('my_sessions') }}" class="text-link">
+                    View my study sessions ↗
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACADEMIC PROFILE -->
+
+        <section class="profile-panel" id="profile">
+
+            <div>
+
+                <span class="section-label">04 — YOUR PROFILE</span>
+
+                <h2>{{ student.name }}'s academic profile</h2>
+
+                <p>
+                    <strong>Courses:</strong>
+                    {{ student.courses|join(', ') }}<br>
+
+                    <strong>Strengths:</strong>
+                    {{ student.strengths|join(', ') }}<br>
+
+                    <strong>Needs help with:</strong>
+                    {{ student.needs_help|join(', ') }}<br>
+
+                    <strong>Availability:</strong>
+                    {{ student.availability|join(', ') }}<br>
+
+                    <strong>Study preference:</strong>
+                    {{ student.study_preference }}
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('edit_profile') }}" class="profile-button">
+                Edit my profile
+            </a>
+
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <span>StudyMatch © 2026</span>
+            <span>Better together. Smarter together. ✳</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+function toggleSidebar() {
+
+    const sidebar = document.getElementById("sidebar");
+    const button = document.querySelector(".mobile-menu");
+
+    const isOpen = sidebar.classList.toggle("open");
+
+    button.setAttribute("aria-expanded", String(isOpen));
+
+}
+
+
+document.querySelectorAll(".sidebar a[href^='#']").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("sidebar").classList.remove("open");
+
+        const button = document.querySelector(".mobile-menu");
+
+        if (button) {
+            button.setAttribute("aria-expanded", "false");
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

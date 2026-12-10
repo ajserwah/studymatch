@@ -1,0 +1,803 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find a Match | StudyMatch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #33313b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 245px;
+            background: white;
+            border-right: 1px solid #eee8df;
+            padding: 30px 22px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            font-weight: 700;
+            color: #506e62;
+            margin-bottom: 45px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 700;
+            color: #aaa4a0;
+            letter-spacing: 1.5px;
+            margin: 25px 0 12px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #77717a;
+            padding: 12px 14px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 6px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #edf3ef;
+            color: #506e62;
+            font-weight: 700;
+        }
+
+        /* MAIN CONTENT */
+
+        .main {
+            flex: 1;
+            padding: 40px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .welcome h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #85818a;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .student-badge {
+            background: white;
+            border: 1px solid #eee8df;
+            padding: 11px 17px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #506e62;
+        }
+
+        /* SEARCH AREA */
+
+        .search-panel {
+            background: white;
+            border: 1px solid #eee8df;
+            border-radius: 15px;
+            padding: 23px;
+            margin-bottom: 30px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 15px;
+        }
+
+        .search-panel input,
+        .search-panel select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e8e2da;
+            border-radius: 9px;
+            background: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            color: #33313b;
+            outline: none;
+        }
+
+        .search-panel input:focus,
+        .search-panel select:focus {
+            border-color: #81998d;
+        }
+
+        /* MATCH RESULTS */
+
+        .results-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .results-heading h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+        }
+
+        .results-count {
+            font-size: 12px;
+            color: #85818a;
+        }
+
+        .match-card {
+            background: white;
+            border: 1px solid #eee8df;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 18px;
+            transition: 0.2s;
+        }
+
+        .match-card:hover {
+            border-color: #c9d7ce;
+            box-shadow: 0 7px 20px rgba(50, 40, 40, 0.04);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: #d9e4df;
+            color: #506e62;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .student-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .student-subtitle {
+            font-size: 11px;
+            color: #92909a;
+            margin-top: 5px;
+        }
+
+        .score {
+            text-align: right;
+        }
+
+        .score-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #506e62;
+        }
+
+        .score-label {
+            font-size: 10px;
+            color: #92909a;
+        }
+
+        /* PROFILE DETAILS */
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            padding: 18px 0;
+            border-top: 1px solid #f0ece6;
+            border-bottom: 1px solid #f0ece6;
+        }
+
+        .detail-title {
+            font-size: 10px;
+            font-weight: 700;
+            color: #a29ca2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .detail-content {
+            font-size: 12px;
+            color: #55515a;
+            line-height: 1.7;
+        }
+
+        /* TAGS */
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: #f1f4f0;
+            color: #587265;
+            padding: 6px 9px;
+            border-radius: 6px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* BUTTONS */
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .view-button,
+        .connect-button {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+        }
+
+        .view-button {
+            background: #f1f4f0;
+            color: #506e62;
+        }
+
+        .view-button:hover {
+            background: #e5eee8;
+        }
+
+        .connect-button {
+            background: #506e62;
+            color: white;
+        }
+
+        .connect-button:hover {
+            background: #3e5b50;
+        }
+
+        .connection-label {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background: #f3eee7;
+            color: #77716a;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .connection-label.connected {
+            background: #edf5ef;
+            color: #426b53;
+        }
+
+        .empty-state {
+            display: none;
+            background: white;
+            padding: 45px 25px;
+            border-radius: 15px;
+            border: 1px solid #eee8df;
+            text-align: center;
+            color: #85818a;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .sidebar {
+                width: 205px;
+            }
+
+            .main {
+                padding: 25px;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+                border-right: none;
+                border-bottom: 1px solid #eee8df;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .nav-label {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+            }
+
+            .nav-link {
+                margin: 0;
+                padding: 9px 11px;
+                font-size: 11px;
+            }
+
+            .main {
+                padding: 22px 16px;
+            }
+
+            .welcome h1 {
+                font-size: 27px;
+            }
+
+            .search-panel {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .card-top {
+                align-items: flex-start;
+            }
+
+            .score-number {
+                font-size: 20px;
+            }
+
+            .match-card {
+                padding: 18px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">StudyMatch.</div>
+
+        <nav>
+
+            <div class="nav-label">MENU</div>
+
+            <a href="{{ url_for('dashboard') }}" class="nav-link">
+                ◫ Dashboard
+            </a>
+
+            <a href="{{ url_for('find_match') }}" class="nav-link active">
+                ✧ Find a Match
+            </a>
+
+            <a href="{{ url_for('edit_profile') }}" class="nav-link">
+                ♙ My Profile
+            </a>
+
+            <div class="nav-label">CONNECTIONS</div>
+
+            <a href="{{ url_for('connection_requests') }}" class="nav-link">
+                ♡ Connection Requests
+            </a>
+
+            <a href="{{ url_for('connections') }}" class="nav-link">
+                ♧ My Connections
+            </a>
+
+            <div class="nav-label">ACCOUNT</div>
+
+            <a href="{{ url_for('logout') }}" class="nav-link">
+                ↪ Logout
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div class="welcome">
+
+                <h1>Find your study partner.</h1>
+
+                <p>
+                    Discover students who share your courses and complement your learning goals.
+                </p>
+
+            </div>
+
+            <div class="student-badge">
+                {{ student.name }}
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="search-panel">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search students by name..."
+            >
+
+            <select id="courseFilter">
+
+                <option value="">All your courses</option>
+
+                {% for course in student.courses %}
+
+                    <option value="{{ course }}">
+                        {{ course }}
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- RESULTS -->
+
+        <div class="results-heading">
+
+            <h2>Recommended students</h2>
+
+            <span class="results-count" id="resultsCount">
+                {{ matches|length }} students found
+            </span>
+
+        </div>
+
+
+        <div id="matchesContainer">
+
+            {% for match in matches %}
+
+                <div class="match-card"
+                     data-name="{{ match.name|lower }}"
+                     data-courses="{{ match.courses|join(',') }}">
+
+                    <div class="card-top">
+
+                        <div class="student-info">
+
+                            <div class="avatar">
+                                {{ match.name[0]|upper }}
+                            </div>
+
+                            <div>
+
+                                <div class="student-name">
+                                    {{ match.name }}
+                                </div>
+
+                                <div class="student-subtitle">
+                                    Potential study partner
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="score">
+
+                            <div class="score-number">
+                                {{ match.score }}%
+                            </div>
+
+                            <div class="score-label">
+                                COMPATIBILITY
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STUDENT DETAILS -->
+
+                    <div class="details-grid">
+
+                        <div>
+
+                            <div class="detail-title">
+                                Courses
+                            </div>
+
+                            <div class="tags">
+
+                                {% for course in match.courses %}
+
+                                    <span class="tag">
+                                        {{ course }}
+                                    </span>
+
+                                {% endfor %}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="detail-title">
+                                Strengths
+                            </div>
+
+                            <div class="detail-content">
+
+                                {{ match.strengths|join(", ") }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="detail-title">
+                                Needs Help With
+                            </div>
+
+                            <div class="detail-content">
+
+                                {{ match.needs_help|join(", ") }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="detail-title">
+                                Availability
+                            </div>
+
+                            <div class="detail-content">
+
+                                {{ match.availability|join(", ") }}
+
+                            </div>
+
+                        </div>
+
+
+                        <div>
+
+                            <div class="detail-title">
+                                Study Preference
+                            </div>
+
+                            <div class="detail-content">
+
+                                {{ match.study_preference }}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTION BUTTONS -->
+
+                    <div class="card-actions">
+
+                        <a
+                            class="view-button"
+                            href="{{ url_for('student_profile', student_id=match.id) }}"
+                        >
+                            View Profile ↗
+                        </a>
+
+
+                        {% if match.connection_status == "none" %}
+
+                            <form
+                                method="POST"
+                                action="{{ url_for('send_request', receiver_id=match.id) }}"
+                            >
+
+                                <button type="submit" class="connect-button">
+                                    Connect +
+                                </button>
+
+                            </form>
+
+
+                        {% elif match.connection_status == "pending_sent" %}
+
+                            <span class="connection-label">
+                                Request Pending
+                            </span>
+
+
+                        {% elif match.connection_status == "pending_received" %}
+
+                            <a
+                                href="{{ url_for('connection_requests') }}"
+                                class="connect-button"
+                            >
+                                Respond to Request
+                            </a>
+
+
+                        {% elif match.connection_status == "connected" %}
+
+                            <span class="connection-label connected">
+                                ✓ Connected
+                            </span>
+
+
+                        {% elif match.connection_status == "declined" %}
+
+                            <span class="connection-label">
+                                Request Declined
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- EMPTY SEARCH RESULT -->
+
+        <div class="empty-state" id="emptyState">
+
+            <h3>No students found.</h3>
+
+            <p>
+                Try another name or select a different course.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- SEARCH FUNCTIONALITY -->
+
+<script>
+
+    const searchInput = document.getElementById("searchInput");
+    const courseFilter = document.getElementById("courseFilter");
+    const matchCards = document.querySelectorAll(".match-card");
+
+    const resultsCount = document.getElementById("resultsCount");
+    const emptyState = document.getElementById("emptyState");
+
+    function filterMatches() {
+
+        const searchValue = searchInput.value.toLowerCase().trim();
+        const selectedCourse = courseFilter.value.toLowerCase();
+
+        let visibleCount = 0;
+
+        matchCards.forEach(card => {
+
+            const studentName = card.dataset.name;
+            const studentCourses = card.dataset.courses
+                .split(",")
+                .map(course => course.trim().toLowerCase());
+
+            const matchesName = studentName.includes(searchValue);
+
+            const matchesCourse =
+                selectedCourse === "" ||
+                studentCourses.includes(selectedCourse);
+
+            if (matchesName && matchesCourse) {
+
+                card.style.display = "block";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        resultsCount.textContent =
+            visibleCount + (visibleCount === 1 ? " student found" : " students found");
+
+        emptyState.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    }
+
+    searchInput.addEventListener("input", filterMatches);
+
+    courseFilter.addEventListener("change", filterMatches);
+
+</script>
+
+</body>
+</html>

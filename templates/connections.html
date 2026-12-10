@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Connections | StudyMatch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            color: #33313b;
+            padding: 35px 20px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 27px;
+            color: #506e62;
+            font-weight: 700;
+        }
+
+        .back {
+            color: #506e62;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85818a;
+            font-size: 14px;
+            margin-bottom: 35px;
+            line-height: 1.7;
+        }
+
+        .connection-card {
+            background: white;
+            border: 1px solid #eee8df;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #d9e4df;
+            color: #506e62;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .student-name {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #64836f;
+            margin-top: 5px;
+        }
+
+        .profile-button {
+            text-decoration: none;
+            background: #506e62;
+            color: white;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .profile-button:hover {
+            background: #3e5b50;
+        }
+
+        .empty {
+            background: white;
+            border: 1px solid #eee8df;
+            border-radius: 16px;
+            padding: 50px 25px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            margin-bottom: 10px;
+        }
+
+        .empty p {
+            color: #85818a;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .find-button {
+            display: inline-block;
+            text-decoration: none;
+            background: #506e62;
+            color: white;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        @media(max-width: 600px) {
+            .connection-card {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .profile-button {
+                width: 100%;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        <div class="logo">StudyMatch.</div>
+
+        <a href="{{ url_for('dashboard') }}" class="back">
+            ← Dashboard
+        </a>
+    </div>
+
+    <h1>My connections.</h1>
+
+    <p class="subtitle">
+        Your study partners, all in one place.
+        Keep building meaningful academic connections.
+    </p>
+
+    {% if connections %}
+
+        {% for student in connections %}
+
+            <div class="connection-card">
+
+                <div class="student-info">
+
+                    <div class="avatar">
+                        {{ student.name[0]|upper }}
+                    </div>
+
+                    <div>
+                        <div class="student-name">
+                            {{ student.name }}
+                        </div>
+
+                        <div class="status">
+                            ✓ Connected study partner
+                        </div>
+                    </div>
+
+                </div>
+
+                <a
+                    href="{{ url_for('student_profile', student_id=student.id) }}"
+                    class="profile-button"
+                >
+                    View Profile →
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+
+            <div class="empty-icon">🤝</div>
+
+            <h2>No connections yet.</h2>
+
+            <p>
+                You haven't connected with any students yet.
+                Explore your matches and send a connection request
+                to start building your study network.
+            </p>
+
+            <a href="{{ url_for('find_match') }}" class="find-button">
+                Find Study Partners →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | StudyMatch</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #f8f5ef;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 25px;
+            color: #33313b;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            min-height: 570px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(50, 40, 40, 0.08);
+        }
+
+        .welcome-panel {
+            background: #d9e4df;
+            padding: 55px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 700;
+            color: #344e48;
+            margin-bottom: 45px;
+        }
+
+        .welcome-panel h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            line-height: 1.2;
+            color: #344e48;
+            margin-bottom: 18px;
+        }
+
+        .welcome-panel p {
+            color: #53665f;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .decoration {
+            margin-top: 40px;
+            font-size: 55px;
+        }
+
+        .form-panel {
+            padding: 65px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .form-panel h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #85818a;
+            font-size: 13px;
+            margin-bottom: 32px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #e5e1dc;
+            border-radius: 9px;
+            outline: none;
+            font-family: inherit;
+            font-size: 13px;
+            margin-bottom: 20px;
+            background: #fff;
+        }
+
+        input:focus {
+            border-color: #849f92;
+            box-shadow: 0 0 0 3px rgba(132, 159, 146, 0.12);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            background: #506e62;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 5px;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            background: #3e5b50;
+        }
+
+        .error {
+            background: #fff0ed;
+            color: #b64d43;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 13px;
+            color: #85818a;
+        }
+
+        .register-link a {
+            color: #506e62;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-panel {
+                padding: 35px;
+            }
+
+            .welcome-panel h1 {
+                font-size: 29px;
+            }
+
+            .logo {
+                margin-bottom: 20px;
+            }
+
+            .decoration {
+                display: none;
+            }
+
+            .form-panel {
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="welcome-panel">
+        <div class="logo">StudyMatch.</div>
+
+        <h1>Welcome back!</h1>
+
+        <p>
+            Your next great study partnership could be one login away.
+            Sign in and continue connecting with students who share
+            your academic goals.
+        </p>
+
+        <div class="decoration">📚 ✨</div>
+    </div>
+
+    <div class="form-panel">
+
+        <h2>Sign in</h2>
+
+        <p class="subtitle">
+            Enter your Ashesi account details to continue.
+        </p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+
+            <label for="email">Ashesi Email</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@ashesi.edu.gh"
+                required
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="register-link">
+            Don't have an account?
+            <a href="{{ url_for('register') }}">Create one</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
